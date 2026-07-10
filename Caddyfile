@@ -1,0 +1,17 @@
+{
+	auto_https off
+}
+
+https://scdl.dev {
+	tls ./scdl.dev.pem ./scdl.dev-key.pem
+
+	reverse_proxy localhost:3030 {
+		# Stream responses immediately (no buffering) so the
+		# /api/jobs/[id]/stream SSE endpoint flushes in real time.
+		flush_interval -1
+	}
+}
+
+http://scdl.dev {
+	redir https://scdl.dev{uri} permanent
+}
