@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.claude
+exports
+*.pem
+*.tsbuildinfo
+.DS_Store
+Caddyfile
+README.md

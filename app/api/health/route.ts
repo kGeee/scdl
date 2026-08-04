@@ -6,7 +6,7 @@ import { getConfig } from "@/lib/config";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function probe(cmd: string, args: string[], timeoutMs = 4000): Promise<{ ok: boolean; version?: string; error?: string }> {
+function probe(cmd: string, args: string[], timeoutMs = 10000): Promise<{ ok: boolean; version?: string; error?: string }> {
   return new Promise((resolve) => {
     let out = "";
     let err = "";

@@ -1,8 +1,10 @@
 import { promises as fs } from "node:fs";
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
+import { dataDir } from "./paths";
 
-const CONFIG_DIR = path.join(homedir(), ".scdl");
+const CONFIG_DIR = dataDir();
 const CONFIG_PATH = path.join(CONFIG_DIR, "config.json");
 
 export interface AppConfig {
@@ -22,12 +24,20 @@ export interface AppConfig {
   soundcloudOAuthToken: string;
 }
 
+// A bare command name (e.g. "sldl") is resolved via $PATH by spawn().
+function defaultSldlConfig(): string {
+  const candidate = path.join(CONFIG_DIR, "sldl.conf");
+  return existsSync(candidate) ? candidate : "";
+}
+
 const DEFAULTS: AppConfig = {
-  sldlPath: "/Users/kevingeorge/Downloads/sldl_osx-arm64/sldl",
-  ytDlpPath: "/Library/Frameworks/Python.framework/Versions/3.10/bin/yt-dlp",
-  ffmpegPath: "/opt/homebrew/bin/ffmpeg",
-  downloadDir: path.join(homedir(), "Music", "scdl-downloads"),
-  sldlConfig: "/Users/kevingeorge/Downloads/sldl_osx-arm64/sldl.conf",
+  sldlPath: process.env.SCDL_SLDL_PATH || "sldl",
+  ytDlpPath: process.env.SCDL_YTDLP_PATH || "yt-dlp",
+  ffmpegPath: process.env.SCDL_FFMPEG_PATH || "ffmpeg",
+  downloadDir:
+    process.env.SCDL_DOWNLOAD_DIR ||
+    path.join(homedir(), "Music", "scdl-downloads"),
+  sldlConfig: process.env.SCDL_SLDL_CONFIG || defaultSldlConfig(),
   soulseekUser: "",
   soulseekPass: "",
   spotifyId: "",

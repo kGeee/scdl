@@ -1,9 +1,9 @@
 import Database from "better-sqlite3";
-import { homedir } from "node:os";
 import path from "node:path";
 import fs from "node:fs";
+import { dataDir } from "./paths";
 
-const DB_DIR = path.join(homedir(), ".scdl");
+const DB_DIR = dataDir();
 const DB_PATH = path.join(DB_DIR, "scdl.db");
 
 declare global {

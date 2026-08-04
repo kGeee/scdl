@@ -1,0 +1,17 @@
+services:
+  scdl:
+    build: .
+    image: scdl:latest
+    container_name: scdl
+    restart: unless-stopped
+    ports:
+      - "3030:3030"
+    volumes:
+      # config.json, scdl.db, and (optionally) sldl.conf live here
+      - ./data:/data
+      # where finished downloads land — point this wherever you like
+      - ./downloads:/downloads
+    environment:
+      # Everything has sane in-container defaults; override if needed.
+      # SCDL_SLDL_CONFIG: /data/sldl.conf   # picked up automatically if present
+      TZ: America/New_York
